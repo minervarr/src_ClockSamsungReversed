@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UTC Clock</string>
+    <string name="utc_short">UTC</string>
+    <string name="timezone_note">All times are UTC (no DST).</string>
+    <string name="set_alarm">Set UTC alarm</string>
+    <string name="cancel_alarm">Cancel alarm</string>
+    <string name="add_live_widget">Add live clock widget</string>
+    <string name="widget_pin_unsupported">This launcher does not support pinning widgets. Add “UTC Clock” from the home-screen widget picker.</string>
+    <string name="alarm_set">Alarm set for %1$s</string>
+    <string name="next_alarm">Next alarm: %1$s</string>
+    <string name="no_alarm">No alarm set</string>
+    <string name="exact_alarm_required">Exact-alarm access is required to set the system alarm.</string>
+    <string name="exact_alarm_settings_missing">This device does not expose exact-alarm settings.</string>
+    <string name="alarm_title">UTC ALARM</string>
+    <string name="alarm_channel">Alarm</string>
+    <string name="alarm_channel_description">UTC alarm</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="widget_description">UTC digital clock</string>
+</resources>

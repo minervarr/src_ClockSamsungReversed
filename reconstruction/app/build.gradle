@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.example.utcclock'
+    compileSdk 37
+    ndkVersion '30.0.16248370'
+
+    defaultConfig {
+        applicationId 'com.example.utcclock'
+        minSdk 26
+        targetSdk 37
+        versionCode 1
+        versionName '1.0'
+
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++17'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path file('src/main/cpp/CMakeLists.txt')
+            version '3.22.1'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    flavorDimensions "package"
+    productFlavors {
+        standard {
+            dimension "package"
+            applicationId "com.example.utcclock"
+        }
+        samsungclock {
+            dimension "package"
+            applicationId "com.sec.android.app.clockpackage"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+}

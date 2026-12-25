@@ -1,0 +1,19 @@
+# Build output and generated media
+build/
+build-*/
+dist/
+out/
+work/
+.venv/
+__pycache__/
+*.py[cod]
+.cache/
+.gradle/
+.idea/
+*.iml
+local.properties
+.cxx/
+*.apk
+*.aab
+*.iso
+*.sfs
