@@ -1,0 +1,23 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[margin=2.2cm]{geometry}\usepackage{enumitem}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{src\_SamsungClockReversed --- what is essential}\author{Minervarr}\date{2026-12-26}
+\begin{document}\maketitle
+\section{What the repository contains}
+The clean-room reconstruction ``UTC Clock'' of the observable behaviour of Samsung's Clock app (\code{com.sec.android.app.clockpackage}), as a Gradle/Android project under \code{reconstruction/}: 10 Java files (\code{com.example.utcclock}: alarm activity, receiver, scheduler, service, boot receiver, widget provider, live-icon loader, main activity, JNI wrapper; plus \code{com.sec...LiveIconLoader} for the Samsung live-icon contract), one C++ file (\code{native-lib.cpp}, UTC formatting and next-alarm computation, with its \code{CMakeLists.txt}), the Android manifest, resources (layouts, drawables, strings, launcher icons, widget info), the Gradle project definition (\code{settings.gradle}, \code{build.gradle}, \code{app/build.gradle}, \code{gradle.properties}) and \code{LICENSE} (AGPL-3.0).
+
+\section{Decision: the app source is the essence}
+This project is reverse engineering: its real product is the study (in \code{doc\_}), and the reconstruction is a small app written from it, not an engine another program would embed. The philosophy wants C++ and no Java/Gradle in \code{src\_}, but emptying \code{src\_} would destroy the only reconstruction and break the build test. Safest decision: \textbf{the reconstructed app source stays here} (Java, resources, manifest, JNI C++, Gradle project definition, because without them it does not build) and the Java/Android layer is recorded as an inventory item, not converted.
+
+\section{Moved to test\_ (nothing deleted, history kept)}
+\code{gradlew}, \code{gradlew.bat}, \code{gradle/wrapper/*} now in \code{test\_/gradle/} (build launcher, developer tooling) and \code{tools/make\_icons.py} (icon generator script) now in \code{test\_/tools/}. \code{test\_/tests/gradle\_assemble.sh} copies \code{reconstruction/} into a scratch directory and overlays the wrapper, so this repository is never written to.
+
+\section{Deliberate exception: evidence stays versioned}
+The philosophy sends decompiled trees and captures to \code{work\_<Name>} (never versioned). Here that is \textbf{not} done: the decompiled Java (\code{doc\_/analysis/decompiled}, \code{analysis/device}), logcat captures, screenshots and manifests are irreplaceable (the author is about to reformat the computer), so they stay versioned and pushed in the private \code{doc\_SamsungClockReversed}. Samsung's APKs are never versioned (\code{*.apk} is ignored). \code{doc\_} must stay private.
+
+\section{Platforms}
+Android only. No platform repo: the reconstruction is a study artefact, not a public application.
+
+\section{Proposal (inventory)}
+Java left: 10 files plus Gradle. If the author wants a C++ goal, the only portable logic is in \code{native-lib.cpp} (UTC format, next alarm, about 40 lines); the rest is Android framework glue (AlarmManager, widget, notification).
+\end{document}
